@@ -31,10 +31,10 @@ Phase 3: [░░░░░░░░░░] 0%   (Sẵn sàng: BigQuery & Star Sch
 | **5** | **1** | **UV project init, `uv sync` chạy được** | Modern Python tooling | 30' | [x] **HOÀN THÀNH** |
 | **6** | **1** | **MongoDB VM up, connect từ local OK** | SSH, Linux service, firewall | 2h | [x] **HOÀN THÀNH** |
 | **7** | **1** | **Load full 41M rows — row count match** | Chunked processing / mongorestore | 3h | [x] **HOÀN THÀNH** (41,432,473 rows) |
-| **8** | **2** | **IP geolocation xong, coverage % đo được** | External DB lookup | 2h | [x] **HOÀN THÀNH** (98.99% coverage) |
+| **8** | **2** | **IP geolocation xong, coverage % đo được** | External DB lookup + Streaming `.tar.gz` | 2h | [x] **HOÀN THÀNH** (3,239,628 IPs - 98.82% coverage) |
 | **9** | **2** | **Product IDs + URLs extracted (set unique)** | Set deduplication | 1h | [x] **HOÀN THÀNH** (19,232 products) |
 | **10** | **2** | **Crawl 100 products test — HTML parse OK** | Web scraping basics | 2h | [x] **HOÀN THÀNH** |
-| **11** | **2** | **Crawl toàn bộ + `data_dictionary.md` hoàn chỉnh** | Rate limiting, upsert, domain rotate | 4h | [x] **HOÀN THÀNH** (18,868 items - 98.11%) |
+| **11** | **2** | **Crawl toàn bộ + Clean Price + Data Dictionary** | Rate limiting, domain rotate, regex clean | 4h | [x] **HOÀN THÀNH** (18,868 items; 18,784 valid prices - 99.55%) |
 
 ---
 
@@ -106,9 +106,9 @@ Phase 3: [░░░░░░░░░░] 0%   (Sẵn sàng: BigQuery & Star Sch
 - [x] **Step 2.1: IP Location Processing (2 hours)**
   - [x] Cài đặt `uv add ip2location-python`
   - [x] Dùng database `IP-COUNTRY-REGION-CITY.BIN` có sẵn
-  - [x] Viết `enrich_ip_locations.py` tra cứu trên 2,035,839 Unique IPs
-  - [x] Lưu kết quả vào MongoDB `ip_locations` và xuất backup `output/ip_location_full.csv` (Độ bao phủ 98.99%)
-  - *Checkpoint #8 Passed: Coverage 98.99% ≥ 80%, CSV export xong.*
+  - [x] Viết `enrich_ip_locations.py` và nâng cấp `enrich_ip_from_bson.py` (stream trực tiếp từ `.tar.gz` đủ 41.4M dòng) tra cứu trên **3,239,628 Unique IPs**
+  - [x] Xuất `output/ip_location_full.csv` (Độ bao phủ **98.82%** — 3,201,387 / 3,239,628 IPs)
+  - *Checkpoint #8 Passed: Coverage 98.82% ≥ 80%, CSV export xong.*
 
 - [x] **Step 2.2: Product Information Collection (8 hours)**
   - [x] **Step 2.2a**: Extract unique `(product_id, url)` set từ các event tương tác sản phẩm (19,232 sản phẩm) (*Checkpoint #9 Passed*)
@@ -120,11 +120,12 @@ Phase 3: [░░░░░░░░░░] 0%   (Sẵn sàng: BigQuery & Star Sch
 
 ---
 
-### 🚀 PHASE 3: CLOUD DATA WAREHOUSE & ANALYTICS (Sắp tới ⭐)
-*Mục tiêu: Xây dựng Star Schema trên BigQuery, tính toán doanh thu FX, trực quan hóa Dashboard.*
+### 🚀 PHASE 3: CLOUD DATA WAREHOUSE & ANALYTICS (Đang triển khai trong Project 06 ⭐)
+*Mục tiêu: Đẩy dữ liệu tự động lên BigQuery ([project_06_plan.md](file:///Users/lyxuanthanh/Documents/DataEngineer/Project5/docs/project_06_plan.md)), xây dựng Star Schema, tính toán doanh thu FX, trực quan hóa Dashboard.*
 
+- [x] **Step 3.0: BigQuery Raw Layer & Automated Pipeline** (Xem chi tiết tiến độ tại [docs/project_06_plan.md](file:///Users/lyxuanthanh/Documents/DataEngineer/Project5/docs/project_06_plan.md))
 - [ ] **Step 3.1: Data Modeling & Schema Design** (Fact table: `fact_events`, Dim tables: `dim_product`, `dim_location`, `dim_date`)
-- [ ] **Step 3.2: BigQuery Staging & ETL** (Chuyển dữ liệu sang BigQuery, Currency Normalization về USD)
+- [ ] **Step 3.2: BigQuery Staging & ETL** (Currency Normalization về USD)
 - [ ] **Step 3.3: Business KPI Analytics & Dashboard** (Looker Studio / Power BI)
 
 ---

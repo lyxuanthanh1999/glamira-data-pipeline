@@ -2,6 +2,8 @@ from pathlib import Path
 from fake_useragent import UserAgent
 import datetime
 from bs4 import BeautifulSoup
+import tarfile
+import bson
 
 # Thư mục gốc dự án (Project5)
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -72,3 +74,15 @@ def parse_glamira_html(html_content: bytes, product_id: str, url: str) -> dict:
         'crawled_at': datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         'status': 'SUCCESS'
     }
+
+
+TAR_GZ_PATH = DUMP_DIR / "glamira_ubl_oct2019_nov2019.tar.gz"
+def iter_bson_from_targz(tar_gz_path = TAR_GZ_PATH, target_file: str = "summary.bson"):
+    """"""
+    with tarfile.open(tar_gz_path, "r|gz") as tf:
+        for member in tf:
+            if member.name.endswith(target_file):
+                f = tf.extractfile(member)
+                for doc in bson.decode_file_iter(f):
+                    yield doc
+                break

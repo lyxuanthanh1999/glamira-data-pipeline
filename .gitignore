@@ -31,3 +31,8 @@ output/
 
 # Virtual environments
 .venv
+
+# Personal study & knowledge notes (not for git)
+TONG_HOP_KIEN_THUC_P5_P6.md
+TONG_HOP_CODE_P5_P6.md
+.env

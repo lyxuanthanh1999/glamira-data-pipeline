@@ -8,9 +8,12 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "curl-cffi>=0.17.0",
     "fake-useragent>=2.2.0",
+    "google-cloud-bigquery>=3.47.0",
+    "google-cloud-storage>=3.17.1",
     "ip2location>=8.11.0",
     "jupyter>=1.1.1",
     "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
     "pymongo>=4.19.0",
     "requests>=2.34.2",
 ]
