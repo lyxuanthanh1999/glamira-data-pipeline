@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw_glamira
+    database: glamira-project-05
+    schema: raw_glamira
+    tables:
+      - name: raw_summary
+        description: "41.4M raw clickstream events"
+      - name: raw_products
+      - name: raw_ip_locations
